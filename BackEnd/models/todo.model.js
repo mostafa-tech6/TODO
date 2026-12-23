@@ -1,13 +1,15 @@
 const mongoose  = require("mongoose");
 const Schema = mongoose.Schema;
-const ObjectId = Schema.ObjectId;
+const ObjectId = Schema.Types.ObjectId;
 
 const todoSchema = new Schema({
-    _id: ObjectId,
-    projectId: ObjectId | null,
+    projectId: {
+        type:ObjectId,
+        default: null
+    } ,
     title: {
         type:String,
-        require:[true, 'Please Enter Title']
+        required:[true, 'Please Enter Title']
     },
     notes: {type:String},
     status: {
@@ -21,25 +23,26 @@ const todoSchema = new Schema({
         default: 1
     },
     dueAt: {
-        type:Date | null
+        type:Date,
+        default: null
     },
     reminderAt: {
-        type:Date | null
+        type:Date,
+        default: null
     },
     estimateMinutes: {
-        type:Number | null
+        type:Number,
+        default: null
     },
     labelIds: [ObjectId],
     subtasks: {
-        _id: ObjectId,
         title: {
             type: String,
-            require:[true , 'Please Enter Title']
+            required:[true , 'Please Enter Title']
         },
         done: {
-            type: String,
-            enum: ['false', 'true'],
-            default: 'false'
+            type: Boolean,
+            default: false
         }
     },
     recurrence: {
@@ -48,18 +51,32 @@ const todoSchema = new Schema({
             enum: ['Monthly', 'Weekly', 'Daily'],
             default: 'Weekly'
         },
-        interval: 1,
-        byWeekDay: [4],
+        interval: {
+            type: Number,
+            default:1
+        },
+        byWeekDay: {
+            type: [Number],
+            default:[4]
+        },
         until: {
-            type: Date | null
+            type: Date,
+            default: null
         }
-    } | null,
-    recurrenceParentId : ObjectId | null,
-    competeAt: {type: Date |null},
+    },
+    recurrenceParentId : {
+        type: ObjectId,
+        default: null
+    },
+    completedAt: {
+        type: Date,
+        default:null
+    },
     createdAt: {type:Date},
     updatedAt: {type:Date}
 },{
-    collection: 'todo'
+    collection: 'todo',
+    timestamps: true
 })
 
 const todoModel = mongoose.model('Todo',todoSchema);
